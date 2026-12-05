@@ -1,6 +1,6 @@
 # Lo-Fi League: backlog
 
-Updated 2026-12-04 for v0.10.0. BC decides the order.
+Updated 2026-12-05 for v0.11.0. BC decides the order.
 
 ## Arcade fun plan (2026-12-04, picked by BC)
 
@@ -68,14 +68,22 @@ What that means:
   - Tests: a held Skill closing the Menu and the kit panel guard have no check. `--season --fun` prints no average line.
   - The 300-match wall star loop makes `tests/flow_check.gd` take over 10 minutes. Reuse one match.
 
+### v0.11.0 "One-timers" (2026-12-05), done
+
+- A4 One-timers: press Shoot while a pass, lofted pass or through ball is on its way to your man. He runs to meet it and shoots first time within 26 yards of the goal. The stick aims. The keeper reacts 0.15 seconds later. It never spends the super. The touch button reads Shoot while a pass rolls to you.
+- The computer uses it too: under 16 yards with a clear lane, chance 0.08 plus 0.25 times its shoot style. Measured, computer against computer: 2.7 fired and 1.5 scored a side a match (56 percent).
+- New seeded bot scores: 12-7, 4-15, 6-4, 9-8, 10-3, 9-8. Fun numbers now: 15.8 goals a match, in play 87 percent, 2.30 goals a minute, 1.0 lead changes, tackle win 21 percent, 2.7 super goals and 3.0 one-timer goals a match.
+- Fixed on the way (fresh review, G7.14): a corner or throw-in taken with Shoot armed the receiver. A pass could make the receiver switch man in the same step (old bug). A deflected or parried one-timer no longer counts as a one-timer goal.
+- One-timers straight from a corner or throw-in pass are allowed for both sides (design call, 2026-12-05).
+- Open for BC: computer one-timers score 56 percent. Lower it if they feel cheap.
+
 ### Build order
 
-Next: A4 One-timers.
-
+Next: A5 Faster super.
 
 1. Done in v0.10.0: A1 Fun numbers.
 2. Done in v0.10.0: A3 Your defense: full tackles plus a poke.
-3. A4 One-timers.
+3. Done in v0.11.0: A4 One-timers.
 4. A5 Faster super: 2 or 3 a match.
 5. A9 On fire, then A10 Combo goals, every match.
 6. A8 Quick play, A6 Crosses and headers, A7 Chip shot: BC picks when.
