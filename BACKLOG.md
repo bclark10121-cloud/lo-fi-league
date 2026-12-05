@@ -1,6 +1,85 @@
 # Lo-Fi League: backlog
 
-Updated 2026-11-22 for v0.9.0. BC decides the order.
+Updated 2026-12-04 for v0.10.0. BC decides the order.
+
+## Arcade fun plan (2026-12-04, picked by BC)
+
+BC, 2026-12-04: "improve gameplay for a more fun experience, arcade, more goals, a fun replayable experience". Written from a read of `scripts/main.gd` at v0.9.0. Nothing here is built. Pillars stay: about 6 minute matches, laid-back mood, soccer rules people know, original everything.
+
+Decision page (2026-12-04, picked): https://bclark10121-cloud.github.io/bc-decisions/2026-12-04-lofi-arcade-fun/
+
+### What the code shows today
+
+1. Goal breaks eat the match. Each goal stops play for about 8.3 seconds (0.7 live beat, 5 seconds of replay at 0.6 speed, 2.6 seconds of cheer). The clock stops too. At about 16 goals a match that adds about 2 minutes to a 6 minute match.
+2. Your tackles rarely work. `_soft()` is true for both sides, so the player's own tackle chance is halved too: 0.5 x 0.5 x the angle factor, about 10 to 27 percent. Any computer skill move makes a tackle fail outright and stuns the tackler for 0.6 seconds. The computer does a skill move about 30 percent of the time when pressed.
+3. The super shot is rare for the player. `SUPER_FILL` gives 0.008 a pass, so 125 passes fill it. The computer fires its super on its own. The player must charge a full shot.
+4. Only the carrier can shoot. No first-time shot, no volley, no header, no chip. Lofted balls only happen at corners and throw-ins.
+5. The keeper holds the ball up to about 1 second with 3 seconds of protection after every claim. Restarts wait 0.8 to 1.2 seconds.
+6. Bot runs average about 16 goals, but both sides are the computer. Nothing measures what the player gets: goals for you, time with the ball in play, lead changes.
+
+### Release slices (one feature per release, short gate)
+
+| # | Release | What it does | Fixes |
+|---|---|---|---|
+| A1 | Fun numbers | `--bot --fun` prints per match: seconds of ball in play, goals per real minute, shots, lead changes, super goals and dead time. Becomes the tuning gate for every slice below. | 6 |
+| A2 | Quick goals | The replay plays only for big goals: a super goal, a goal in the last 30 seconds, a hat-trick or an equalizer. Other goals get a 1.2 second cheer, then kickoff. Goal replay setting gains "Big goals" (new default), "All" and "Off". | 1 |
+| A3 | Your defense | The player's tackles are no longer halved (chill defense stays on the computer's tackles). A tap on Tackle is a quick poke that steals the ball when close. Hold is the slide. A won tackle gives a 1 second burst for the counter. | 2 |
+| A4 | One-timers | Press Shoot while a pass or through ball is on its way to your man: he shoots first time on arrival. The keeper reacts later (about +0.15 seconds). The computer uses it too. | 4 |
+| A5 | Faster super | Retune `SUPER_FILL` so a player earns 2 or 3 supers a match: pass 0.03, through ball 0.1, skill move 0.06, tackle won 0.1, shot on target 0.05. A short "SUPER READY" glow on the ball. | 3 |
+| A6 | Crosses and headers | Shoot from a wide spot near the box with no lane: a cross into the box. An attacker in the box meets it with a header or a volley. Opens backlog idea 14. | 4 |
+| A7 | Chip shot | Tap Shoot while sprinting when the keeper is off his line: a chip over him. | 4 |
+| A8 | Quick play | Keeper claims protect for 1.5 seconds, not 3. Throw-ins and corners take themselves after 1 second if you do nothing. Kickoff after a goal starts at once. | 5 |
+| A9 | On fire | Score 3 goals in a row with no reply: your club is on fire. The ball leaves a warm trail and your shots fly a bit faster until the other side scores. A friendly glow, no flames on players. | Spice |
+| A10 | Combo goals | A goal from a chain (pass, through ball, one-timer, skill move) shows a combo name and gives bonus XP. A small combo count on the HUD. Feeds the daily goals. | Spice |
+| A11 | Comeback help | A side 3 or more goals down fills its super twice as fast. Keeps matches close and lead changes high. | Spice |
+
+### Replayable modes (after the A slices)
+
+| # | Mode | What it does | Backlog link |
+|---|---|---|---|
+| M1 | Arcade rules | Exhibition only, opt-in switches: Big goals, Tiny keepers, Fast ball, Race to 5, Power-ups. League stays plain soccer (pillar 3). | Ideas 15, 16 |
+| M2 | Power-ups | Opt-in vinyl record pickups on the pitch: Speed, Sticky ball, Wide goal for 10 seconds, Sleepy keeper. | Kept idea from 2026-11-21 |
+| M3 | Challenges | 20 short scenes with 1 to 3 stars: score in 30 seconds down a goal, 2 on 1 break, corner routine, one-timer only. | Ideas 52, kept "challenge mode with stars" |
+| M4 | Knockout cup | 8 clubs, extra time, then a penalty shootout. A trophy for the Records page. | Ideas 3, 50 |
+| M5 | Daily match | A fixed opponent and one modifier each day. Your best score of the day is kept. | Kept "weekly cup event" |
+| M6 | Club strengths | BC's own ask (item 2 below): visible bars per animal club and real trade-offs, so the pick matters. | Asked item 2 |
+
+### BC's picks (2026-12-04, decision of record)
+
+Pasted by BC from the decision page: "Lo-Fi League arcade picks: Reopen Lo-Fi League?: Reopen now, small releases. What to build first: The big five. Goal replay: Every goal (now). Your defense: Full tackles plus a poke. Which new shot comes first: One-timer. How often you get a super shot: 2 or 3 a match. Arcade spice: On fire and combo goals. Where the spice plays: Every match. First new mode, after the gameplay slices: Club strengths."
+
+What that means:
+
+- Lo-Fi League is open again, in small releases, beside Grave Odds and Swirl Circuit.
+- Goal replay stays as it is: every goal. A2 Quick goals is not built.
+- A11 Comeback help is not built (not picked).
+- On fire and combo goals play in Exhibition and League.
+
+### v0.10.0 "Your defense" (2026-12-04), done
+
+- A1 Fun numbers: `--bot --games=6 --fun`. Baseline at v0.9.0 play, computer against computer: 16.3 goals a match, ball in play 86 percent, 2.34 goals a minute, 0.2 lead changes a match, tackle win 17 percent, 3.2 super goals a match. Matches are one-sided: the biggest leads ran from 3 to 10 goals.
+- A3 Your defense: tap to poke, hold to slide, full-strength tackles for the player and a counter burst. Measured from the front at 1.2 yards with equal ratings: poke 63 percent, player slide 58 percent, a computer slide 29 percent.
+- Notes from the fresh review (G7.14), not built:
+  - Xbox B that closes the Menu while you hold the ball still starts a shot charge (old behavior).
+  - The wall star lifts the player's slide to nearly always winning from the front. Cap it, or let the star lift the poke a little in its place.
+  - A slide that knocks the ball loose gives no counter burst. BC to confirm.
+  - The Change controls screen still names the action "Shoot and tackle".
+  - The title card hints do not name the poke (they list the main keys only, a v0.4.0 call).
+  - Tests: a held Skill closing the Menu and the kit panel guard have no check. `--season --fun` prints no average line.
+  - The 300-match wall star loop makes `tests/flow_check.gd` take over 10 minutes. Reuse one match.
+
+### Build order
+
+Next: A4 One-timers.
+
+
+1. Done in v0.10.0: A1 Fun numbers.
+2. Done in v0.10.0: A3 Your defense: full tackles plus a poke.
+3. A4 One-timers.
+4. A5 Faster super: 2 or 3 a match.
+5. A9 On fire, then A10 Combo goals, every match.
+6. A8 Quick play, A6 Crosses and headers, A7 Chip shot: BC picks when.
+7. M6 Club strengths, the first new mode.
 
 ## v0.8.0 (2026-11-21): arcade play and new 3D players, done
 
