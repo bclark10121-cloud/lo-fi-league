@@ -1,6 +1,6 @@
 # Lo-Fi League: backlog
 
-Updated 2026-12-05 for v0.11.0. BC decides the order.
+Updated 2026-12-05 for v0.12.0. BC decides the order.
 
 ## Arcade fun plan (2026-12-04, picked by BC)
 
@@ -77,14 +77,23 @@ What that means:
 - One-timers straight from a corner or throw-in pass are allowed for both sides (design call, 2026-12-05).
 - Open for BC: computer one-timers score 56 percent. Lower it if they feel cheap.
 
+### v0.12.0 "Faster super" (2026-12-05), done
+
+- A5 Faster super: the player's meter fills faster. Pass 0.02, through ball 0.1, skill move 0.06, tackle won 0.1 and, new, a shot on target 0.05 (saved, parried, caught or scored, once a shot, never for a super shot).
+- The computer keeps the old rates (pass 0.008, through ball 0.04, skill move 0.025, tackle 0.04). It already fires about 2 supers a side a match, because it makes about 100 passes a match. With the new rates it would fire about 7. Design call, 2026-12-05.
+- Estimate, by arithmetic: a casual player (30 passes, 5 through balls, 4 skill moves, 4 tackles, 6 shots on target) earns about 2.0 supers a match and an active one (50, 10, 8, 8, 10) about 3.8. The backlog's first pass value of 0.03 gave 4.3 for the active player, so pass is 0.02.
+- A 1.5 second pulse on the ball when your super fills.
+- The six seeded bot scores and the fun numbers are the same as v0.11.0.
+- Open for BC: play a few matches and count your supers. The lever is `SUPER_FILL_YOU` in `main.gd`.
+
 ### Build order
 
-Next: A5 Faster super.
+Next: A9 On fire, then A10 Combo goals.
 
 1. Done in v0.10.0: A1 Fun numbers.
 2. Done in v0.10.0: A3 Your defense: full tackles plus a poke.
 3. Done in v0.11.0: A4 One-timers.
-4. A5 Faster super: 2 or 3 a match.
+4. Done in v0.12.0: A5 Faster super: 2 or 3 a match, for the player.
 5. A9 On fire, then A10 Combo goals, every match.
 6. A8 Quick play, A6 Crosses and headers, A7 Chip shot: BC picks when.
 7. M6 Club strengths, the first new mode.
