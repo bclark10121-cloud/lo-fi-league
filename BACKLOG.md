@@ -1,6 +1,6 @@
 # Lo-Fi League: backlog
 
-Updated 2026-12-05 for v0.12.0. BC decides the order.
+Updated 2026-12-12 for v0.13.0. BC decides the order.
 
 ## Arcade fun plan (2026-12-04, picked by BC)
 
@@ -86,15 +86,28 @@ What that means:
 - The six seeded bot scores and the fun numbers are the same as v0.11.0.
 - Open for BC: play a few matches and count your supers. The lever is `SUPER_FILL_YOU` in `main.gd`.
 
+### v0.13.0 "On fire" (2026-12-12), done
+
+- A9 On fire: score 3 goals in a row with no reply and your club is on fire until the other side scores. A warm trail follows the ball when your side has it or touched it last. The ball keeps a soft warm glow. Your normal shots and one-timers leave 10 percent faster (`FIRE_SHOT` 1.1). The super shot is unchanged.
+- The goal that sets it adds `ON FIRE! 3 in a row` to the goal banner. The goal that ends it adds `Your fire is out`. The scoreboard gets a pulsing amber border and an ON FIRE row.
+- Your club only. The computer never goes on fire, and bot runs, practice and the title card match never do. The six seeded bot scores and the fun numbers are the same as v0.12.0.
+- The streak carries over half time. Full time ends the fire quietly. A new match or Restart match clears it. A computer own goal counts for you. Your own goal ends it.
+- Fixed from the fresh review (G7.14) before release: the glow is always warm, whatever the Locker trail color (it showed green, purple or blue with Mint, Violet or Sky). Full time ends the fire. The REPLAY box and the upright Menu row clear the scoreboard glow. A real replay check.
+- Notes, not built:
+  - How to play does not mention On fire yet. The banner explains it the first time it happens. The game page names it.
+  - Upright, the Menu row sits 7 px inside the scoreboard when not on fire (old, since v0.7.0).
+  - The fire trail and the super trail spawn one ball a frame, so both look shorter at 120 frames a second than at 60.
+  - The ball glow on fire also shows during the replay of the goal that set it.
+
 ### Build order
 
-Next: A9 On fire, then A10 Combo goals.
+Next: A10 Combo goals.
 
 1. Done in v0.10.0: A1 Fun numbers.
 2. Done in v0.10.0: A3 Your defense: full tackles plus a poke.
 3. Done in v0.11.0: A4 One-timers.
 4. Done in v0.12.0: A5 Faster super: 2 or 3 a match, for the player.
-5. A9 On fire, then A10 Combo goals, every match.
+5. Done in v0.13.0: A9 On fire. Next A10 Combo goals, every match.
 6. A8 Quick play, A6 Crosses and headers, A7 Chip shot: BC picks when.
 7. M6 Club strengths, the first new mode.
 
