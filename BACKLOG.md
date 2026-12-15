@@ -1,6 +1,6 @@
 # Lo-Fi League: backlog
 
-Updated 2026-12-12 for v0.13.0. BC decides the order.
+Updated 2026-12-15 for v0.14.0. BC decides the order.
 
 ## Arcade fun plan (2026-12-04, picked by BC)
 
@@ -99,15 +99,32 @@ What that means:
   - The fire trail and the super trail spawn one ball a frame, so both look shorter at 120 frames a second than at 60.
   - The ball glow on fire also shows during the replay of the goal that set it.
 
+### v0.14.0 "Combo goals" (2026-12-15), done
+
+- A10 Combo goals: passes, through balls, skill moves and one-timers that arrive or fire link into a chain while your side keeps the ball. Score with 3 links or more and the goal banner names the combo and shows the bonus XP, for example `Mixtape combo x4  +12 XP`.
+- Names (our own lo-fi words, first match wins): Full album (6 links or more), Mixtape (three kinds of link), First take (a one-timer finish), Deep cut (a through ball), Remix (a skill move), Smooth groove (passes only).
+- Bonus XP: 3 a link, up to 6 links (18 XP). Two new daily goals: Score a combo goal, Score 3 combo goals.
+- A small COMBO count at the end of the super row from 2 links. It turns gold at 3, when a goal would count.
+- What breaks a chain: the other side gaining the ball (keeper claims too), any goal and every restart. A deflection or parry that comes back to your side keeps it.
+- Your club only, in exhibitions and league matches. The bookkeeping runs for both sides everywhere, with no random calls, so the six seeded bot scores are the same as v0.11.0.
+- Fun numbers: about 6.8 combo goals a match counting both sides in bot play, about 43 percent of goals. A real player passes less than the bots, so likely fewer.
+- How to play now names combo goals and On fire.
+- Fixed from the fresh review (G7.14) before release: on update day a finished goal from the old daily list could count toward the all-three bonus. Tests now drive deflections, parries, keeper catches, the computer's one-timer and half time through real play.
+- Notes, not built:
+  - Combos can be farmed for XP: three quick skill moves and a shot make a Remix, and passing back and forth (your keeper included) makes a Full album. There are no leaderboards and no purchases, so it only speeds up Locker unlocks. Raise `COMBO_MIN` or count one skill move a chain if it feels cheap.
+  - A rebound goal after a parried one-timer is named First take.
+  - The scoreboard is a little wider all the time: the count's space is kept so the panel never jumps.
+  - Tester tools Goal for you uses the live chain, so it can pay combo XP.
+
 ### Build order
 
-Next: A10 Combo goals.
+Next: M6 Club strengths, the first new mode (BC's pick 2026-12-04). A8 Quick play, A6 Crosses and headers and A7 Chip shot wait on BC's pick of when.
 
 1. Done in v0.10.0: A1 Fun numbers.
 2. Done in v0.10.0: A3 Your defense: full tackles plus a poke.
 3. Done in v0.11.0: A4 One-timers.
 4. Done in v0.12.0: A5 Faster super: 2 or 3 a match, for the player.
-5. Done in v0.13.0: A9 On fire. Next A10 Combo goals, every match.
+5. Done in v0.13.0: A9 On fire. Done in v0.14.0: A10 Combo goals, every match.
 6. A8 Quick play, A6 Crosses and headers, A7 Chip shot: BC picks when.
 7. M6 Club strengths, the first new mode.
 
