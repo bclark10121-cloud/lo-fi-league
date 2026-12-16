@@ -1,6 +1,6 @@
 # Lo-Fi League: backlog
 
-Updated 2026-12-15 for v0.14.0. BC decides the order.
+Updated 2026-12-15 for v0.15.0. BC decides the order.
 
 ## Arcade fun plan (2026-12-04, picked by BC)
 
@@ -116,9 +116,32 @@ What that means:
   - The scoreboard is a little wider all the time: the count's space is kept so the panel never jumps.
   - Tester tools Goal for you uses the live chain, so it can pay combo XP.
 
+### v0.15.0 "Club strengths" (2026-12-15), done
+
+- M6 Club strengths: four bars per club, Speed, Shooting, Passing and Defense, 12 points each, BC's animal table (rabbits 5 3 2 2, frogs 4 4 2 2, cats 3 5 2 2, foxes 2 3 5 2, owls 2 2 5 3, raccoons 2 2 4 4, bears 2 3 2 5, turtles 1 2 4 5). Both sides, every match. Player ratings evened inside the clubs, and the computer's style follows the bars.
+- Balance by value: one step per bar. Shooting 0.075 (a 5 is 15 percent better than a 3), Speed 0.025, Passing 0.02, Defense 0.025. Passing also makes passes and through balls quicker, Defense lets outfield players reach further to block.
+- Even formations: the 3-2-1 midfield pair wider, the 2-2-2 midfield pair deeper and closer. Over 224 bot matches every club is within 0.33 points a match of the average (Rainy Window 1.71 top, Lamplight 1.12 bottom). Goals about 14 a match in those runs.
+- The club cards show the bars as pips. A kickoff line on a dark box names your best bar against theirs, with a tip. How to play has a Clubs part.
+- Tools: `tools/balance.py` runs the club balance (per club and per formation, any steps, several seed bases). `tools/club_bars.py` writes the bars and evens the ratings.
+- Fixed from the fresh review (G7.14) before release: 16 px bar labels (G5.26), a true How to play line, the kickoff box (G5.26), the kickoff line holds while the Menu is open, a 24 cap on through balls, and tests for the second effects and the bot switches (G7.8).
+- Notes, not built:
+  - Rule not met, older than v0.15.0: How to play body text is 18 px. G5.26 asks for 22 px, and no line wider than about 60 letters. Fix with a layout pass on How to play.
+  - Shooting holds the 0.075 step but moves results least, so the other bars stay small. If BC wants Speed or Passing to feel stronger, the formations and steps need another balance run.
+  - Lamplight Wanderers came lowest in two of three 224-match runs. Watch BC's play reports.
+  - Goals in the balance runs sit near 14 a match, the low edge of the aim. The six seeded matches average 15.2.
+  - 2-2-2 is very sensitive to its midfield width. Rerun `tools/balance.py` with steps at 0 after any change to `_shape()` or the spots.
+  - A Passing 4 or 5 club's longest passes can go slightly over the old 30 pass speed cap (up to 31.2). Harmless, left so the balance holds.
+  - A mistyped `--club-steps` value reads as 0. Bot runs only.
+
+### M6 Club strengths picks (2026-12-15)
+
+Decision page: https://bclark10121-cloud.github.io/bc-decisions/2026-12-15-lofi-club-strengths/ . BC: "Use Recommended". Four bars (Speed, Shooting, Passing, Defense), Clear trade-offs (plus or minus 15 percent from a middle 3), the same total of 12 for every club, animal fit profiles (rabbits fastest, cats shoot, foxes and owls pass, bears and turtles defend, frogs speed and shooting, raccoons passing and defense), and the bars on the club cards with one kickoff line. Shipped in v0.15.0. Brief: `briefs/M6_BRIEF.md`.
+
+Later the same day BC picked "Balance by value" (one step per bar, so no club dominates, `briefs/M6_TUNE_BRIEF.md`) and then "Even formations" (the 3-2-1 and 2-2-2 spots moved a little so every formation plays about even, `briefs/M6_FORM_BRIEF.md`). Result over 224 bot matches: every club within 0.33 points a match of the average.
+
 ### Build order
 
-Next: M6 Club strengths, the first new mode (BC's pick 2026-12-04). A8 Quick play, A6 Crosses and headers and A7 Chip shot wait on BC's pick of when.
+Next: BC picks from A8 Quick play, A6 Crosses and headers and A7 Chip shot. M6 Club strengths shipped in v0.15.0.
 
 1. Done in v0.10.0: A1 Fun numbers.
 2. Done in v0.10.0: A3 Your defense: full tackles plus a poke.
@@ -126,7 +149,7 @@ Next: M6 Club strengths, the first new mode (BC's pick 2026-12-04). A8 Quick pla
 4. Done in v0.12.0: A5 Faster super: 2 or 3 a match, for the player.
 5. Done in v0.13.0: A9 On fire. Done in v0.14.0: A10 Combo goals, every match.
 6. A8 Quick play, A6 Crosses and headers, A7 Chip shot: BC picks when.
-7. M6 Club strengths, the first new mode.
+7. Done in v0.15.0: M6 Club strengths, the first new mode.
 
 ## v0.8.0 (2026-11-21): arcade play and new 3D players, done
 
