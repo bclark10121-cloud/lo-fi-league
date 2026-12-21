@@ -161,7 +161,7 @@ Next: BC picks from A8 Quick play, A6 Crosses and headers and A7 Chip shot. M6 C
 ## Next (BC's picks, 2026-11-21, 7:26 PM)
 
 - All four picks are built: reward cards and star players in v0.8.2, animal athletes and goal replay in v0.9.0.
-- Picker: https://bclark10121-cloud.github.io/bc-decisions/2026-11-21-lofi-next/ (research of Mario Strikers, NBA Jam, Rocket League, Super Mega Baseball, Super Arcade Football, Golazo, Windjammers 2 and Score! Hero).
+- Picker: https://bclark10121-cloud.github.io/bc-decisions/2026-11-21-lofi-next/ (research of eight arcade sports games).
 - BC: "Character set: A. Animal athletes. More fun in the match: Goal replay and celebrations. Reasons to come back: Reward card after every match. Personality and control: Star players."
 - Also asked (2026-11-21): more space between Lo-Fi and League on the start screen title. Built, not released.
 - Not picked this round, kept as ideas: On Fire streak, power-ups, weather and modifiers, challenge mode with stars, knockout cup, weekly cup event, difficulty slider 0 to 99, team editor, commentary line.
@@ -343,7 +343,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 ## Not planned
 
 - Real league, club, country or player names.
-- Any art, text or numbers copied from Pixel Cup Soccer or another game.
+- Any art, text or numbers copied from another game.
 - Injuries and red cards (they break pillar 2).
 
 ## Decisions from BC
